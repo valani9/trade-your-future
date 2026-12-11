@@ -17,6 +17,8 @@ vi.mock("@/lib/auth", () => ({
 }));
 
 const at = (iso: string) => new Date(iso).toISOString();
+const hoursFromNow = (h: number) => new Date(Date.now() + h * 3_600_000).toISOString();
+const daysFromNow = (d: number) => new Date(Date.now() + d * 86_400_000).toISOString().slice(0, 10);
 
 describe("clashes", () => {
   it("groups overlapping plans only", () => {
@@ -206,14 +208,14 @@ describe("calendar sync", () => {
         id: "evt-1",
         summary: "Longhorns vs Sooners",
         location: "Darrell K Royal Stadium, Austin",
-        start: { dateTime: "2026-12-01T19:00:00Z" },
-        end: { dateTime: "2026-12-01T22:00:00Z" },
+        start: { dateTime: hoursFromNow(26) },
+        end: { dateTime: hoursFromNow(29) },
       },
       {
         id: "evt-2",
         summary: "All day thing",
-        start: { date: "2026-12-02" },
-        end: { date: "2026-12-03" },
+        start: { date: daysFromNow(2) },
+        end: { date: daysFromNow(3) },
       },
     ];
     const fakeFetch = (async () => ({ ok: true, status: 200, json: async () => ({ items: events }) })) as unknown as typeof fetch;
@@ -244,16 +246,16 @@ describe("calendar sync", () => {
         id: "declined",
         summary: "Dinner at Uchi",
         location: "Austin",
-        start: { dateTime: "2026-12-01T19:00:00Z" },
-        end: { dateTime: "2026-12-01T21:00:00Z" },
+        start: { dateTime: hoursFromNow(26) },
+        end: { dateTime: hoursFromNow(28) },
         attendees: [{ self: true, responseStatus: "declined" }],
       },
       {
         id: "accepted",
         summary: "Sushi at Uchi",
         location: "Austin",
-        start: { dateTime: "2026-12-02T19:00:00Z" },
-        end: { dateTime: "2026-12-02T21:00:00Z" },
+        start: { dateTime: hoursFromNow(50) },
+        end: { dateTime: hoursFromNow(52) },
         attendees: [{ self: true, responseStatus: "accepted" }],
       },
     ];
